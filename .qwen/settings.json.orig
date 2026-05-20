@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir *)",
+      "Bash(taskkill *)",
+      "Bash(type *)",
+      "Bash(timeout *)",
+      "Bash(git init)"
+    ]
+  },
+  "$version": 4
+}

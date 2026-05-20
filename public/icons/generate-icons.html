@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Генератор иконок</title>
+  <style>
+    body { font-family: system-ui; padding: 20px; }
+    canvas { border: 1px solid #ccc; margin: 10px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Генератор иконок для PWA</h1>
+  <p>Нажмите кнопку, чтобы скачать иконки:</p>
+  <button onclick="generateIcons()">Сгенерировать иконки</button>
+  <div id="canvases"></div>
+
+  <script>
+    function generateIcons() {
+      const sizes = [16, 32, 192, 512];
+      const container = document.getElementById('canvases');
+      container.innerHTML = '';
+
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        // Градиентный фон
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, '#7C9A6E');
+        gradient.addColorStop(1, '#5A7A4E');
+        ctx.fillStyle = gradient;
+        
+        // Скруглённые углы
+        const radius = size * 0.2;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, radius);
+        ctx.fill();
+
+        // Буква Н
+        ctx.fillStyle = 'white';
+        ctx.font = `bold ${size * 0.5}px Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Н', size / 2, size * 0.55);
+
+        // Маленький круг сверху
+        ctx.fillStyle = '#F5E6D0';
+        ctx.beginPath();
+        ctx.arc(size / 2, size * 0.2, size * 0.08, 0, Math.PI * 2);
+        ctx.fill();
+
+        container.appendChild(canvas);
+
+        // Скачать
+        canvas.toBlob(blob => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `icon-${size}.png`;
+          a.click();
+        });
+      });
+    }
+  </script>
+</body>
+</html>

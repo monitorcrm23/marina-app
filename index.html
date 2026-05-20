@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#7C9A6E">
+<meta name="description" content="Новый Ритм — 30 дней к себе. Приложение для саморазвития и ежедневных практик">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Новый Ритм">
+<title>Новый Ритм — 30 дней к себе</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+</head>
+<body>
+<div class="app" id="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>Новый Ритм</h1>
+        <div class="header-subtitle">30 дней к себе</div>
+      </div>
+      <div class="header-controls">
+        <button class="icon-btn" id="settingsToggle" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- PAGE: HOME -->
+  <div class="page active" id="pageHome">
+    <div class="greeting" id="greetingText">Доброе утро</div>
+    <div class="greeting-sub" id="greetingName">Начнём сегодняшний день</div>
+
+    <div class="card quote-card">
+      <div class="quote-text" id="quoteText"></div>
+      <div class="quote-author" id="quoteAuthor"></div>
+    </div>
+
+    <div class="card today-task-card" id="todayTaskCard">
+      <div class="today-label">Сегодняшнее задание</div>
+      <div class="card-title" id="todayTaskTitle">Загрузка...</div>
+      <div class="card-text" id="todayTaskPreview"></div>
+    </div>
+
+    <div class="mood-section">
+      <h3>Как вы себя чувствуете?</h3>
+      <div class="mood-options" id="moodOptions">
+        <button class="mood-btn" data-mood="1">😔<span>Тяжело</span></button>
+        <button class="mood-btn" data-mood="2">😕<span>Не очень</span></button>
+        <button class="mood-btn" data-mood="3">😐<span>Нормально</span></button>
+        <button class="mood-btn" data-mood="4">🙂<span>Хорошо</span></button>
+        <button class="mood-btn" data-mood="5">😊<span>Отлично</span></button>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <div class="quick-action" data-goto="diary">
+        <div class="qa-icon">📝</div>
+        <div class="qa-label">Дневник</div>
+      </div>
+      <div class="quick-action" data-goto="breathing">
+        <div class="qa-icon">🌿</div>
+        <div class="qa-label">Дыхание</div>
+      </div>
+      <div class="quick-action" data-goto="tasks">
+        <div class="qa-icon">📋</div>
+        <div class="qa-label">Все задания</div>
+      </div>
+      <div class="quick-action" data-goto="progress">
+        <div class="qa-icon">📊</div>
+        <div class="qa-label">Прогресс</div>
+      </div>
+    </div>
+
+    <!-- SETTINGS CARD -->
+    <div class="card settings-card" id="settingsCard" style="display: none;">
+      <div class="card-title">⚙️ Настройки</div>
+      <div class="settings-item">
+        <div>
+          <div class="settings-label">Тёмная тема</div>
+          <div class="settings-desc">Переключить режим оформления</div>
+        </div>
+        <div class="toggle-switch" id="darkModeToggle"></div>
+      </div>
+      <div class="settings-item">
+        <div>
+          <div class="settings-label">Уведомления</div>
+          <div class="settings-desc">Напоминания о практике</div>
+        </div>
+        <div class="toggle-switch" id="notificationsToggle"></div>
+      </div>
+      <div class="settings-item">
+        <div>
+          <div class="settings-label">Данные</div>
+          <div class="settings-desc">Экспорт и импорт данных</div>
+        </div>
+        <div class="data-buttons">
+          <button class="data-btn" id="exportBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Экспорт
+          </button>
+          <button class="data-btn" id="importBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Импорт
+          </button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json" style="display: none;">
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: TASKS -->
+  <div class="page" id="pageTasks">
+    <div id="tasksList"></div>
+  </div>
+
+  <!-- PAGE: DIARY -->
+  <div class="page" id="pageDiary">
+    <div class="card">
+      <div class="card-title">📝 Дневник</div>
+      <div class="diary-date" id="diaryDate"></div>
+      <div class="diary-prompt" id="diaryPrompt"></div>
+      <textarea class="diary-textarea" id="diaryInput" placeholder="Напишите свои мысли..."></textarea>
+      <button class="save-btn" id="saveDiaryBtn">Сохранить запись</button>
+    </div>
+
+    <div class="card gratitude-section">
+      <h3>🌸 Три вещи, за которые я благодарен(на) сегодня</h3>
+      <p>Даже маленькие радости имеют значение</p>
+      <input class="gratitude-input" id="gratitude1" placeholder="1. Например: тёплый чай утром">
+      <input class="gratitude-input" id="gratitude2" placeholder="2. Например: улыбка ребёнка">
+      <input class="gratitude-input" id="gratitude3" placeholder="3. Например: солнечный день">
+      <button class="save-btn" id="saveGratitudeBtn" style="background: var(--warm); color: var(--text);">Сохранить благодарность</button>
+    </div>
+
+    <div class="diary-entries" id="diaryEntries"></div>
+  </div>
+
+  <!-- PAGE: PROGRESS -->
+  <div class="page" id="pageProgress">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="statCompleted">0</div>
+        <div class="stat-label">Заданий выполнено</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statStreak">0</div>
+        <div class="stat-label">Дней подряд</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statDiary">0</div>
+        <div class="stat-label">Записей в дневнике</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statMood">—</div>
+        <div class="stat-label">Среднее настроение</div>
+      </div>
+    </div>
+
+    <div class="mood-chart">
+      <h3>📈 Настроение за последние 14 дней</h3>
+      <div class="mood-chart-grid" id="moodChart"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">📅 Календарь заданий</h3>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+  </div>
+
+  <!-- PAGE: BREATHING -->
+  <div class="page" id="pageBreathing">
+    <div class="breathing-container">
+      <div class="breathing-title">Дыхание спокойствия</div>
+      <div class="breathing-subtitle">Простая практика, которая помогает вернуть равновесие. Всего 2 минуты.</div>
+
+      <div class="breathing-circle-wrapper">
+        <div class="breathing-circle" id="breathCircle">
+          <div class="breathing-text" id="breathText">Готовы?</div>
+        </div>
+      </div>
+
+      <div class="breathing-timer" id="breathTimer">2:00</div>
+      <div class="breathing-phase" id="breathPhase">Нажмите «Начать»</div>
+
+      <div class="breathing-controls">
+        <button class="breath-btn start-btn" id="breathStartBtn">Начать</button>
+      </div>
+
+      <div class="breathing-patterns">
+        <h3>Выберите паттерн дыхания</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      <span>Главная</span>
+    </button>
+    <button class="tab-btn" data-tab="tasks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      <span>Задания</span>
+    </button>
+    <button class="tab-btn" data-tab="diary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      <span>Дневник</span>
+    </button>
+    <button class="tab-btn" data-tab="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      <span>Прогресс</span>
+    </button>
+    <button class="tab-btn" data-tab="breathing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      <span>Дыхание</span>
+    </button>
+  </div>
+</div>
+
+<!-- TASK DETAIL MODAL -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal" id="taskModalContent">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-day-label" id="modalDayLabel"></div>
+      <div class="modal-title" id="modalTitle"></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div class="onboarding-overlay" id="onboarding">
+  <div class="onboarding-modal">
+    <h2>🌱 Добро пожаловать</h2>
+    <p>Это ваше личное пространство для маленьких шагов к большим переменам. Каждый день — одно задание, одна мысль, один вдох. Без спешки. Без давления.</p>
+    <p>Как к вам обращаться?</p>
+    <input class="onboarding-input" id="nameInput" placeholder="Ваше имя" maxlength="30">
+    <button class="onboarding-btn" id="onboardingBtn">Начать путь</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
