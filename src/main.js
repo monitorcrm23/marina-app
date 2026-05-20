@@ -23,6 +23,7 @@ import { initBreathing } from './render/breathing.js';
 import { initTabs, switchTab, renderTabIcons } from './components/TabBar.js';
 import { openTaskModal, closeTaskModal, bindTaskModalEvents } from './components/Modal.js';
 import { initSettings, renderSettings, sendNotification } from './components/Settings.js';
+import { initAuth } from './components/Auth.js';
 
 /**
  * Инициализация приложения
@@ -42,6 +43,7 @@ async function init() {
   initTabs();
   initBreathing();
   initSettings();
+  initAuth();
   bindTaskModalEvents();
   bindEvents();
   

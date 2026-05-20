@@ -6,6 +6,57 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 /**
+ * Войти через Google
+ */
+export async function signInWithGoogle() {
+  try {
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+
+    if (error) throw error;
+    return { success: true, url: data.url };
+  } catch (error) {
+    console.error('Google sign-in error:', error);
+    return { success: false, error };
+  }
+}
+
+/**
+ * Выйти из аккаунта
+ */
+export async function signOut() {
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+    return { success: true };
+  } catch (error) {
+    console.error('Sign-out error:', error);
+    return { success: false, error };
+  }
+}
+
+/**
+ * Получить текущего пользователя
+ */
+export function getCurrentUser() {
+  return supabase.auth.getUser();
+}
+
+/**
+ * Подписаться на изменения авторизации
+ * @param {Function} callback - функция вызывается при изменении состояния
+ */
+export function onAuthStateChange(callback) {
+  return supabase.auth.onAuthStateChange((event, session) => {
+    callback(event, session);
+  });
+}
+
+/**
  * Сохранить состояние пользователя в Supabase
  * @param {string} userId - ID пользователя
  * @param {Object} stateData - Данные состояния
@@ -21,7 +72,7 @@ export async function saveToSupabase(userId, stateData) {
       }, {
         onConflict: 'user_id'
       });
-    
+
     if (error) throw error;
     return { success: true, data };
   } catch (error) {
@@ -41,7 +92,7 @@ export async function loadFromSupabase(userId) {
       .select('state_data')
       .eq('user_id', userId)
       .single();
-    
+
     if (error && error.code !== 'PGRST116') throw error;
     return { success: true, data: data?.state_data || null };
   } catch (error) {
@@ -58,22 +109,22 @@ export async function loadFromSupabase(userId) {
 export async function syncWithSupabase(userId, localState) {
   // Сначала пробуем загрузить с сервера
   const serverResult = await loadFromSupabase(userId);
-  
+
   if (serverResult.success && serverResult.data) {
     // Есть данные на сервере — сравниваем timestamps
     const serverState = serverResult.data;
     const serverTime = serverState.updatedAt ? new Date(serverState.updatedAt).getTime() : 0;
     const localTime = localState.lastSyncedAt || 0;
-    
+
     // Если сервер новее — используем его данные
     if (serverTime > localTime) {
       return { ...serverState, lastSyncedAt: serverTime };
     }
   }
-  
+
   // Локальные данные новее или сервер пуст — сохраняем на сервер
   await saveToSupabase(userId, { ...localState, lastSyncedAt: Date.now() });
-  
+
   return localState;
 }
 
@@ -82,6 +133,13 @@ export async function syncWithSupabase(userId, localState) {
  * @returns {string}
  */
 export function getOrCreateUserId() {
+  // Сначала пробуем получить из сессии Supabase
+  const { data: { user } } = supabase.auth.getUser();
+  if (user) {
+    return user.id;
+  }
+
+  // Fallback на localStorage для анонимных пользователей
   let userId = localStorage.getItem('user_id');
   if (!userId) {
     userId = 'user_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
